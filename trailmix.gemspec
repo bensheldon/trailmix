@@ -7,14 +7,14 @@ Gem::Specification.new do |spec|
   spec.description = "An A/B testing framework for Rails"
 
   spec.license = "MIT"
-  spec.authors = ["Ben Sheldon"]
-  spec.email   = ["bensheldon@gmail.com"]
+  spec.authors = [ "Ben Sheldon" ]
+  spec.email   = [ "bensheldon@gmail.com" ]
   spec.homepage = "https://github.com/bensheldon/trailmix"
   spec.metadata = {
     "homepage_uri"    => spec.homepage,
     "source_code_uri" => "https://github.com/bensheldon/trailmix",
     "changelog_uri"   => "https://github.com/bensheldon/trailmix/releases",
-    "rubygems_mfa_required" => "true",
+    "rubygems_mfa_required" => "true"
   }
 
   spec.files = Dir[
