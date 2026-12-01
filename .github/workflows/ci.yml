@@ -81,7 +81,10 @@ jobs:
 
       - name: Install database adapter
         if: matrix.db_adapter
-        run: bundle add ${{ matrix.db_adapter }}
+        run: |
+          bundle config set --local deployment false
+          bundle config set --local frozen false
+          bundle add ${{ matrix.db_adapter }}
 
       - name: Run tests
         run: bin/rails test
