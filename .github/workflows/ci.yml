@@ -7,7 +7,7 @@ on:
 
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       RUBY_VERSION: ruby-3.4.5
       RUBOCOP_CACHE_ROOT: tmp/rubocop
@@ -35,7 +35,7 @@ jobs:
         run: bin/rubocop -f github
 
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -43,7 +43,7 @@ jobs:
         include:
           - database: mysql
             db_adapter: trilogy
-            db_url: mysql2://root:password@127.0.0.1:3306/trailmix_test
+            db_url: trilogy://root:password@127.0.0.1:3306/trailmix_test
           - database: postgres
             db_adapter: pg
             db_url: postgres://postgres:password@127.0.0.1:5432/trailmix_test
@@ -81,7 +81,10 @@ jobs:
 
       - name: Install database adapter
         if: matrix.db_adapter
-        run: bundle add ${{ matrix.db_adapter }}
+        run: |
+          bundle config set --local deployment false
+          bundle config set --local frozen false
+          bundle add ${{ matrix.db_adapter }}
 
       - name: Run tests
         run: bin/rails test
