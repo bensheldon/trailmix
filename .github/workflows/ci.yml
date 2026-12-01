@@ -43,7 +43,7 @@ jobs:
         include:
           - database: mysql
             db_adapter: trilogy
-            db_url: mysql2://root:password@127.0.0.1:3306/trailmix_test
+            db_url: trilogy://root:password@127.0.0.1:3306/trailmix_test
           - database: postgres
             db_adapter: pg
             db_url: postgres://postgres:password@127.0.0.1:5432/trailmix_test
